@@ -91,12 +91,7 @@ export async function initCatalog() {
         link.addEventListener('click', (event) => {
             event.preventDefault();
 
-            const url = new URL(
-                link.href,
-                window.location.href
-            );
-
-            state.category = url.searchParams.get('category') ?? '';
+            state = createDefaultState();
 
             updateUrl({
                 resetPage: true,
@@ -104,6 +99,13 @@ export async function initCatalog() {
 
             syncFilterControls();
             renderCatalog();
+
+            document
+                .querySelector('#catalog-products')
+                ?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start',
+                });
         });
     });
 
@@ -1080,9 +1082,7 @@ function renderCategories() {
         const link = document.createElement('a');
 
         link.className = 'catalog__category';
-        link.href = id
-            ? `catalog.html?category=${encodeURIComponent(id)}`
-            : 'catalog.html';
+        link.href = '#catalog-products';
 
         if (image) {
             const img = document.createElement('img');

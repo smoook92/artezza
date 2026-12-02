@@ -141,15 +141,27 @@ function renderProduct(product, categories) {
     );
 
     renderProductBrand(product);
-    renderProductOrigin(product);
     renderProductTabs(product);
     initProductTabs();
+
+    setText('.product__detail-brand', product.brand || 'Уточняется');
+    setText('.product__detail-country', product.madeIn || product.brandCountry || 'Уточняется');
+    setText('.product__detail-applications', formatProductValues(product.applications ?? []) || 'Уточняется');
+    setText('.product__detail-surface', product.surfaceType || 'Уточняется');
+    setText(
+        '.product__detail-consumption',
+        Number.isFinite(product.consumptionPerM2)
+            ? `${product.consumptionPerM2} ${product.consumptionUnit ?? 'кг'} / м²`
+            : product.consumptionLabel || 'Уточняется'
+    );
+    setText('.product__detail-gloss', product.glossLevel || 'Уточняется');
+    setText('.product__manufacturer-text', product.manufacturerDescription || product.shortDescription || 'Описание производителя будет добавлено позже.');
+    setText('.product__price-unit', product.priceUnitLabel ? `/ ${product.priceUnitLabel}` : '');
 
     setText(
         '.product__price',
         `${product.price.toLocaleString('ru-RU')} ₽`
     );
-
     const demoNote = document.querySelector('.product__demo-note');
 
     if (demoNote && product.demoNote) {

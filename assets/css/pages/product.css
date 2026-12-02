@@ -1716,3 +1716,64 @@
         width: max-content;
     }
 }
+
+
+/* Final gallery sizing and compact price line. */
+.product__visual {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+}
+
+.product__main-image {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+}
+
+.product__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product__price-wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 7px;
+}
+
+.product__price {
+    font-size: clamp(1.7rem, 2.2vw, 2.2rem);
+    line-height: 1;
+    font-weight: var(--font-weight-semibold);
+}
+
+.product__price-unit {
+    white-space: nowrap;
+    font-size: var(--font-size-xs);
+}
+
+@media (max-width: 680px) {
+    .product__visual {
+        flex: none;
+    }
+
+    .product__main-image {
+        height: clamp(300px, 90vw, 480px);
+        flex: none;
+    }
+
+    .product__price-wrap {
+        align-items: baseline;
+        flex-direction: row;
+    }
+
+    .product__price {
+        font-size: 1.8rem;
+    }
+}

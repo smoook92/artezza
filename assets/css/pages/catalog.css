@@ -1324,3 +1324,9 @@
         min-height: 150px;
     }
 }
+
+
+/* Keep the product catalog visible below the sticky navigation. */
+#catalog-products {
+    scroll-margin-top: 100px;
+}

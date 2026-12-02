@@ -169,21 +169,6 @@ function renderProduct(product, categories) {
         demoNote.hidden = false;
     }
 
-    setText(
-        '.product__base',
-        formatProductValue(product.base)
-    );
-    
-    setText(
-        '.product__applications',
-        formatProductValues(product.applications ?? []) || '—'
-    );
-    
-    setText(
-        '.product__effects',
-        formatProductValues(product.effects ?? []) || '—'
-    );
-
     const volumeState = {
         selected: product.volumeOptions?.[0] ?? null,
     };
@@ -194,8 +179,6 @@ function renderProduct(product, categories) {
     renderCharacteristics(product);
     updateBreadcrumb(product);
     setText('.product__sku-value', product.sku ?? 'Уточняется');
-    setText('.product__availability-text', product.availability ?? 'Наличие уточняется');
-    initMaterialCalculator(product);
 
     const quantityState = initQuantity();
     initAddToCart(product, volumeState, quantityState);

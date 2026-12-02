@@ -1292,3 +1292,35 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+
+/* =========================================================
+   FIXED CATEGORY CARDS
+   ========================================================= */
+
+.catalog__categories {
+    grid-template-columns: repeat(auto-fill, 180px);
+    justify-content: start;
+}
+
+.catalog__category {
+    width: 180px;
+    min-width: 180px;
+    height: 150px;
+    min-height: 150px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+    .catalog__categories {
+        grid-template-columns: repeat(auto-fill, 180px);
+        justify-content: start;
+    }
+
+    .catalog__category {
+        width: 180px;
+        min-width: 180px;
+        height: 150px;
+        min-height: 150px;
+    }
+}

@@ -92,6 +92,7 @@ export async function initCatalog() {
             event.preventDefault();
 
             state = createDefaultState();
+            state.category = link.dataset.category ?? '';
 
             updateUrl({
                 resetPage: true,
@@ -762,16 +763,8 @@ function updateCategories() {
     document
         .querySelectorAll('.catalog__category')
         .forEach((link) => {
-            const url = new URL(
-                link.href,
-                window.location.href
-            );
-
-            const category =
-                url.searchParams.get('category') ?? '';
-
             const isActive =
-                category === state.category;
+                (link.dataset.category ?? '') === state.category;
 
             link.classList.toggle(
                 'is-active',
@@ -1083,6 +1076,7 @@ function renderCategories() {
 
         link.className = 'catalog__category';
         link.href = '#catalog-products';
+        link.dataset.category = id;
 
         if (image) {
             const img = document.createElement('img');

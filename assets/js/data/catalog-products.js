@@ -18,7 +18,7 @@ export const catalogProducts = [
 		surfaceType: 'Уточняется',
 		consumptionLabel: 'Уточняется по технической карте',
 		glossLevel: 'Зависит от выбранного эффекта',
-		priceUnitLabel: 'за упаковку',
+		priceUnitLabel: 'упаковка',
 		manufacturerDescription: 'Демонстрационный текст. Краткое описание с официального ресурса производителя будет добавлено после выбора конкретного материала и проверки его документации.',
 		volumeOptions: [
 			{ value: '5 кг', label: '5 кг', multiplier: 1 },

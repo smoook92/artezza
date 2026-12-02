@@ -35,6 +35,38 @@ export const catalogCategories = [
         id: 'protection',
         name: 'Защитные составы',
     },
+    {
+        id: 'facade-paints',
+        name: 'Фасадные краски',
+    },
+    {
+        id: 'interior-paints',
+        name: 'Интерьерные краски',
+    },
+    {
+        id: 'primers',
+        name: 'Грунты',
+    },
+    {
+        id: 'metal-paints',
+        name: 'Краски по металлу',
+    },
+    {
+        id: 'wood-paints',
+        name: 'Краски по дереву',
+    },
+    {
+        id: 'oils',
+        name: 'Масла',
+    },
+    {
+        id: 'solvents',
+        name: 'Растворители',
+    },
+    {
+        id: 'warm-floor',
+        name: 'Тёплый пол',
+    },
 ];
 
 /**

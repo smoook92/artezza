@@ -281,22 +281,19 @@ function getFilteredProducts() {
             return false;
         }
 
-		const price = Number(product.price);
-
-		if (!Number.isFinite(price) || price < 0) {
-		    return false;
-		}
+        const price = Number(product.price);
+        const hasValidPrice = Number.isFinite(price) && price >= 0;
 
         if (
             state.priceMin !== '' &&
-            price < Number(state.priceMin)
+            (!hasValidPrice || price < Number(state.priceMin))
         ) {
             return false;
         }
 
         if (
             state.priceMax !== '' &&
-            price > Number(state.priceMax)
+            (!hasValidPrice || price > Number(state.priceMax))
         ) {
             return false;
         }

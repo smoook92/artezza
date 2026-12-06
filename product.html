@@ -229,30 +229,25 @@
 
     <div class="container">
 
-        <nav
-            class="breadcrumbs"
-            aria-label="Хлебные крошки"
-        >
-            <a href="index.html">
-                Главная
-            </a>
-
-            <span aria-hidden="true">
-                /
-            </span>
-
-            <a href="catalog.html">
-                Каталог
-            </a>
-
-            <span aria-hidden="true">
-                /
-            </span>
-
-            <span
-                class="product-breadcrumbs__current"
-            ></span>
-        </nav>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <div class="container">
+        <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item">
+                <a class="breadcrumbs__link" href="index.html">
+                    Главная
+                </a>
+            </li>
+            <li class="breadcrumbs__item">
+                <a class="breadcrumbs__link" href="catalog.html">
+                    Каталог
+                </a>
+            </li>
+            <li class="breadcrumbs__item" aria-current="page">
+                <span class="product-breadcrumbs__current"></span>
+            </li>
+        </ol>
+    </div>
+</nav>
 		
         <section class="product" aria-labelledby="product-title">
             <header class="product__heading">

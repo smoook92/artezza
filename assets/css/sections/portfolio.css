@@ -355,7 +355,7 @@
 
 .portfolio-page__header {
     max-width: 760px;
-    margin-bottom: clamp(44px, 6vw, 76px);
+    margin-bottom: clamp(28px, 3vw, 40px);
 }
 
 .portfolio-page__eyebrow {
@@ -397,7 +397,7 @@
 
 .portfolio-page .portfolio-projects__header {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 24px;
     margin-bottom: 26px;

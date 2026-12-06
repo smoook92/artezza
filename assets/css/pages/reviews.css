@@ -3,7 +3,7 @@
    ========================================================= */
 
 .reviews {
-    padding-block: clamp(55px, 7vw, 100px) clamp(80px, 10vw, 140px);
+    padding-block: clamp(24px, 3vw, 36px) clamp(80px, 10vw, 140px);
 
     color: var(--color-text);
     background-color: var(--color-background);
@@ -17,7 +17,7 @@
 .reviews__header {
     max-width: 850px;
 
-    margin-top: clamp(45px, 6vw, 80px);
+    margin-top: 0;
 }
 
 .reviews__eyebrow {
@@ -270,11 +270,11 @@
 
 @media (max-width: 900px) {
     .reviews {
-        padding-block: 55px 90px;
+        padding-block: 20px 90px;
     }
 
-    .reviews__header {
-        margin-top: 50px;
+     .reviews__header {
+        margin-top: 0;
     }
 
     .reviews__list {
@@ -293,11 +293,11 @@
 
 @media (max-width: 767px) {
     .reviews {
-        padding-block: 45px 70px;
+        padding-block: 20px 70px;
     }
 
-    .reviews__header {
-        margin-top: 40px;
+     .reviews__header {
+        margin-top: 0;
     }
 
     .reviews__eyebrow {

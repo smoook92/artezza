@@ -3,7 +3,7 @@
    ========================================================= */
 
 .catalog {
-    padding-block: clamp(70px, 8vw, 110px);
+    padding-block: clamp(24px, 3vw, 36px) clamp(70px, 8vw, 110px);
 
     color: var(--color-text);
     background-color: var(--color-background);
@@ -766,7 +766,7 @@
     }
 
     .catalog {
-        padding-block: 60px;
+        padding-block: 20px 60px;
     }
 
     .catalog__header {
@@ -896,7 +896,7 @@
 @media (max-width: 479px) {
 
     .catalog {
-        padding-block: 52px;
+        padding-block: 20px 52px;
     }
 
     .catalog-products {

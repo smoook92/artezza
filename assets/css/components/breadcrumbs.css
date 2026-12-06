@@ -1,0 +1,72 @@
+/* =========================================================
+   BREADCRUMBS
+   ========================================================= */
+
+.breadcrumbs {
+    padding-block: 14px;
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.breadcrumbs__item + .breadcrumbs__item::before {
+    content: "/";
+    margin-right: 8px;
+    color: var(--color-text-muted);
+}
+
+.breadcrumbs__link {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+@media (hover: hover) {
+    .breadcrumbs__link:hover {
+        color: var(--color-text);
+    }
+}
+
+/* Remove the redundant spacing between breadcrumbs and page content. */
+.catalog,
+.brands-page,
+.promotions-page,
+.product-page,
+.contact,
+.reviews,
+.page__header,
+.search-page__header,
+.order-success__content {
+    padding-top: 0;
+}
+
+.effect-hero,
+.reviews__header,
+.portfolio-page__header,
+.portfolio-single__header,
+.cart-page__header {
+    margin-top: 0;
+}
+
+@media (max-width: 767px) {
+    .breadcrumbs {
+        padding-block: 12px;
+    }
+}

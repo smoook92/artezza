@@ -349,9 +349,6 @@
     background: var(--color-background);
 }
 
-.portfolio-breadcrumbs {
-    margin-bottom: clamp(36px, 5vw, 64px);
-}
 
 .portfolio-page__header {
     max-width: 760px;
@@ -567,9 +564,6 @@
         padding-block: 18px 64px;
     }
 
-    .portfolio-breadcrumbs {
-        margin-bottom: 34px;
-    }
 
     .portfolio-page__header {
         margin-bottom: 42px;

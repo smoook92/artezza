@@ -36,7 +36,7 @@
     background: #f7f6f2;
     color: #252825;
     box-shadow: 12px 0 40px rgba(0, 0, 0, 0.08);
-    transition: width 0.25s ease;
+    transition: width 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .catalog-panel__content.has-active-submenu {
@@ -107,7 +107,7 @@
     position: static;
     width: 100%;
     border-bottom: 1px solid #e2e1db;
-    transition: width 0.25s ease;
+    transition: width 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .catalog-panel__content.has-active-submenu .catalog-panel__category {
@@ -130,18 +130,26 @@
     font-size: 16px;
     line-height: 1.4;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background-color 160ms ease, color 160ms ease;
 }
 
 .catalog-panel__category-trigger:hover,
 .catalog-panel__category-trigger:focus-visible,
 .catalog-panel__category-trigger[aria-expanded="true"] {
-    background: #eae9e3;
+    background: #efeee9;
 }
 
 .catalog-panel__arrow {
     flex-shrink: 0;
     font-size: 22px;
+    line-height: 1;
+    transition: transform 160ms ease, color 160ms ease;
+}
+
+.catalog-panel__category-trigger:hover .catalog-panel__arrow,
+.catalog-panel__category-trigger:focus-visible .catalog-panel__arrow,
+.catalog-panel__category-trigger[aria-expanded="true"] .catalog-panel__arrow {
+    transform: translateX(3px);
 }
 
 /* =========================================================
@@ -161,7 +169,8 @@
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.18s ease, visibility 0.18s ease;
+    transform: translateX(8px);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
 }
 
 .catalog-panel__content.has-active-submenu
@@ -169,6 +178,7 @@
 + .catalog-panel__submenu {
     visibility: visible;
     opacity: 1;
+    transform: translateX(0);
     pointer-events: auto;
 }
 
@@ -180,12 +190,13 @@
     font-size: 14px;
     line-height: 1.4;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 160ms ease, transform 160ms ease;
 }
 
 .catalog-panel__submenu a:hover,
 .catalog-panel__submenu a:focus-visible {
     color: #68786e;
+    transform: translateX(3px);
 }
 
 .catalog-panel__close:focus-visible,

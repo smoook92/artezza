@@ -4,7 +4,7 @@
    ========================================================= */
 
 .contact {
-    padding-block: clamp(64px, 8vw, 112px);
+    padding-block: clamp(24px, 3vw, 36px) clamp(64px, 8vw, 112px);
     background-color: var(--color-background);
     color: var(--color-text);
 }
@@ -477,7 +477,7 @@ a.contact__detail-value {
 
 @media (max-width: 767px) {
     .contact {
-        padding-block: 58px;
+        padding-block: 20px 58px;
     }
 
     .contact__grid {
@@ -544,7 +544,7 @@ a.contact__detail-value {
 
 @media (max-width: 479px) {
     .contact {
-        padding-block: 48px;
+        padding-block: 20px 48px;
     }
 
     .contact__title {
@@ -600,7 +600,7 @@ a.contact__detail-value {
 
 @media (max-width: 767px) {
     .contact {
-        padding-block: 72px;
+        padding-block: 20px 72px;
     }
 
     .contact__grid {
@@ -659,7 +659,7 @@ a.contact__detail-value {
 
 @media (max-width: 479px) {
     .contact {
-        padding-block: 60px;
+        padding-block: 20px 60px;
     }
 
     .contact__form-wrapper {

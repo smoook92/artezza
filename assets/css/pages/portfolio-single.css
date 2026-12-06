@@ -9,7 +9,7 @@
 }
 
 .portfolio-single__breadcrumbs {
-    margin-bottom: clamp(42px, 6vw, 76px);
+    margin-bottom: clamp(20px, 2.5vw, 28px);
 }
 
 /* =========================================================
@@ -248,7 +248,7 @@
     }
 
     .portfolio-single__breadcrumbs {
-        margin-bottom: 36px;
+        margin-bottom: 20px;
     }
 
     .portfolio-single__header {

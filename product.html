@@ -272,7 +272,7 @@
             <div class="product__purchase-column">
                 <aside class="product__purchase" aria-label="Описание и покупка товара">
                     <div class="product__purchase-top">
-                        <h2 class="product__section-title">Описание</h2>
+                        <h2 class="product__section-title">Характеристики и покупка</h2>
                         <span class="product__sku">Код товара: <strong class="product__sku-value">—</strong></span>
                     </div>
 
@@ -286,32 +286,29 @@
                             <div class="product__meta-item"><dt>Степень блеска</dt><dd class="product__detail-gloss"></dd></div>
                         </dl>
 
-                        <div class="product__manufacturer-description">
-                            <h3 class="product__manufacturer-title">Описание производителя</h3>
-                            <p class="product__manufacturer-text"></p>
-                        </div>
-                    </div>
-
-                    <div class="product__volume" hidden>
-                        <span class="product__volume-label">Объёмы / фасовка:</span>
-                        <div class="product__volume-options"></div>
-                    </div>
-
-                    <div class="product__purchase-bottom">
-                        <div class="product__price-order">
-                            <div class="product__price-wrap">
-                                <span class="product__purchase-label">Цена:</span>
-                                <div class="product__price"></div>
-                                <span class="product__price-unit"></span>
+                        <div class="product__purchase-options">
+                            <div class="product__volume" hidden>
+                                <span class="product__volume-label">Объёмы / фасовка:</span>
+                                <div class="product__volume-options"></div>
                             </div>
-                            <div class="product__quantity" aria-label="Количество товара">
-                                <button class="product__quantity-button" type="button" data-quantity-change="-1" aria-label="Уменьшить количество">−</button>
-                                <output class="product__quantity-value" aria-live="polite">1</output>
-                                <button class="product__quantity-button" type="button" data-quantity-change="1" aria-label="Увеличить количество">+</button>
+
+                            <div class="product__purchase-bottom">
+                                <div class="product__price-order">
+                                    <div class="product__price-wrap">
+                                        <span class="product__purchase-label">Цена:</span>
+                                        <div class="product__price"></div>
+                                        <span class="product__price-unit"></span>
+                                    </div>
+                                    <div class="product__quantity" aria-label="Количество товара">
+                                        <button class="product__quantity-button" type="button" data-quantity-change="-1" aria-label="Уменьшить количество">−</button>
+                                        <output class="product__quantity-value" aria-live="polite">1</output>
+                                        <button class="product__quantity-button" type="button" data-quantity-change="1" aria-label="Увеличить количество">+</button>
+                                    </div>
+                                </div>
+
+                                <button class="product__add-to-cart button button--primary button--large" type="button">Добавить в корзину</button>
                             </div>
                         </div>
-
-                        <button class="product__add-to-cart button button--primary button--large" type="button">Добавить в корзину</button>
                     </div>
 
                     <p class="product__demo-note" hidden></p>

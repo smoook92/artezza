@@ -1995,11 +1995,23 @@
 }
 
 
-/* Product page background: Jade Dragon gradient from top to bottom. */
-.product-page {
+/* Temporary horizontal Jade Dragon gradient for the product page and header. */
+.product-page-body {
     background: linear-gradient(
-        180deg,
-        #909886 5%,
-        var(--color-background) 90%
+        to right,
+        #ffffff 5%,
+        #909886 90%
     );
+}
+
+.product-page-body .site-header {
+    --header-bg: linear-gradient(
+        to right,
+        #ffffff 5%,
+        #909886 90%
+    );
+}
+
+.product-page {
+    background: transparent;
 }

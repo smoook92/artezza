@@ -2015,3 +2015,119 @@
 .product-page {
     background: transparent;
 }
+
+
+/* Product page refinements: tighter heading, larger gallery image and responsive purchase row. */
+.product {
+    margin-top: 10px;
+}
+
+@media (min-width: 681px) {
+    .product__visual {
+        padding: 4px;
+    }
+
+    .product__main-image {
+        max-height: 520px;
+    }
+
+    .product__image {
+        object-fit: contain;
+        object-position: center;
+    }
+}
+
+.product__price-order {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(8px, 1vw, 14px);
+}
+
+.product__price-wrap {
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+.product__purchase-label {
+    flex: 0 0 auto;
+    font-size: 12px;
+}
+
+.product__price {
+    min-width: 0;
+    font-size: clamp(1.55rem, 2vw, 2rem);
+    white-space: nowrap;
+}
+
+.product__price-unit {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.product__quantity {
+    min-height: 40px;
+}
+
+.product__quantity-button {
+    width: 34px;
+    min-width: 34px;
+    font-size: 1.1rem;
+}
+
+.product__quantity-value {
+    min-width: 38px;
+    font-size: 14px;
+}
+
+@media (max-width: 1180px) {
+    .product__price-order {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+        gap: 12px;
+    }
+
+    .product__quantity {
+        width: max-content;
+    }
+}
+
+@media (max-width: 680px) {
+    .product {
+        margin-top: 8px;
+    }
+
+    .product__visual {
+        padding: 4px;
+    }
+
+    .product__price-order {
+        grid-template-columns: minmax(0, 1fr) auto;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .product__price-wrap {
+        flex-wrap: wrap;
+    }
+
+    .product__price {
+        font-size: clamp(1.45rem, 6vw, 1.8rem);
+    }
+
+    .product__quantity-button {
+        width: 32px;
+        min-width: 32px;
+    }
+
+    .product__quantity-value {
+        min-width: 34px;
+    }
+}
+
+@media (max-width: 390px) {
+    .product__price-order {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

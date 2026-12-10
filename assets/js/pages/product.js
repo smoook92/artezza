@@ -155,7 +155,6 @@ function renderProduct(product, categories) {
             : product.consumptionLabel || 'Уточняется'
     );
     setText('.product__detail-gloss', product.glossLevel || 'Уточняется');
-    setText('.product__manufacturer-text', product.manufacturerDescription || product.shortDescription || 'Описание производителя будет добавлено позже.');
     setText('.product__price-unit', product.priceUnitLabel ? `/ ${product.priceUnitLabel}` : '');
 
     setText(
@@ -544,7 +543,8 @@ function renderProductTabs(product) {
         description.replaceChildren();
 
         const paragraph = document.createElement('p');
-        paragraph.textContent = product.description
+        paragraph.textContent = product.manufacturerDescription
+            || product.description
             || product.shortDescription
             || 'Описание товара пока не добавлено.';
         description.appendChild(paragraph);

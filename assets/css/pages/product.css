@@ -1993,3 +1993,13 @@
         border-top: 1px solid var(--color-border);
     }
 }
+
+
+/* Product page background: Jade Dragon gradient from top to bottom. */
+.product-page {
+    background: linear-gradient(
+        180deg,
+        #909886 5%,
+        var(--color-background) 90%
+    );
+}

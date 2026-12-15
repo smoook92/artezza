@@ -1995,25 +1995,38 @@
 }
 
 
-/* Temporary horizontal Jade Dragon gradient for the product page and header. */
+/* Product page trial palette: Natural Linen background and Antler Velvet navigation. */
 .product-page-body {
-    background: linear-gradient(
-        to right,
-        #ffffff 5%,
-        #909886 90%
-    );
+    background: #DFD3C3;
+}
+
+.product-page-body .breadcrumbs {
+    background: #DFD3C3;
+    border-bottom-color: rgba(91, 75, 58, 0.14);
 }
 
 .product-page-body .site-header {
-    --header-bg: linear-gradient(
-        to right,
-        #ffffff 5%,
-        #909886 90%
-    );
+    --header-bg: #ffffff;
+}
+
+.product-page-body .site-header__main {
+    background: #C0AD96;
+    border-bottom: 1px solid rgba(75, 59, 43, 0.28);
+}
+
+.product-page-body .site-header__main-inner {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .product-page {
     background: transparent;
+}
+
+.product-page-body .product__gallery,
+.product-page-body .product__purchase {
+    background: #F8F6F2;
+    border-color: rgba(91, 75, 58, 0.08);
+    box-shadow: 0 8px 24px rgba(65, 51, 37, 0.06);
 }
 
 

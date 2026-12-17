@@ -120,7 +120,7 @@ export function createCatalogProduct(product) {
         </div>
     `;
 
-    const image = article.querySelector('img');
+    const image = article.querySelector('.catalog-product__media img');
     image.addEventListener('error', () => {
         image.onerror = null;
         image.src = FALLBACK_IMAGE;

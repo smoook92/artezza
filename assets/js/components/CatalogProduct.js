@@ -36,7 +36,6 @@ export function createCatalogProduct(product) {
     const price = Number(product.price);
     const hasPrice = Number.isFinite(price) && price >= 0;
     const volumeOptions = getVolumeOptions(product.volumeOptions);
-    const hasVolumeOptions = volumeOptions.length > 0;
     const brandLogo = getSafeUrl(product.brandLogo);
     const hasBrand = Boolean(
         brandLogo &&
@@ -48,43 +47,53 @@ export function createCatalogProduct(product) {
     article.className = 'catalog-product';
 
     article.innerHTML = `
-        <a
-            class="catalog-product__media"
-            href="${escapeHtml(productUrl)}"
-            aria-label="${escapeHtml(product.title)}"
-        >
-            <img
-                src="${escapeHtml(imageUrl || FALLBACK_IMAGE)}"
-                alt="${escapeHtml(product.alt ?? product.title)}"
-                loading="lazy"
-                width="600"
-                height="600"
+        <div class="catalog-product__visual">
+            <a
+                class="catalog-product__media"
+                href="${escapeHtml(productUrl)}"
+                aria-label="${escapeHtml(product.title)}"
             >
-        </a>
+                <img
+                    src="${escapeHtml(imageUrl || FALLBACK_IMAGE)}"
+                    alt="${escapeHtml(product.alt ?? product.title)}"
+                    loading="lazy"
+                    width="600"
+                    height="600"
+                >
+            </a>
+
+            ${hasBrand ? `
+                <img
+                    class="catalog-product__brand"
+                    src="${escapeHtml(brandLogo)}"
+                    alt="${escapeHtml(product.brand)}"
+                    loading="lazy"
+                >
+            ` : ''}
+        </div>
 
         <div class="catalog-product__content">
-            <div class="catalog-product__meta">
-                ${hasBrand ? `
-                    <img
-                        class="catalog-product__brand"
-                        src="${escapeHtml(brandLogo)}"
-                        alt="${escapeHtml(product.brand)}"
-                        loading="lazy"
-                    >
-                ` : '<span class="catalog-product__brand-placeholder" aria-hidden="true"></span>'}
+            <div class="catalog-product__heading">
+                <h2 class="catalog-product__title">
+                    ${escapeHtml(product.title)}
+                </h2>
 
-                ${hasVolumeOptions ? `
-                    <label class="catalog-product__volume-label">
-                        <span class="visually-hidden">Объём упаковки</span>
-                        <select class="catalog-product__volume">
-                            ${volumeOptions.map((option, index) => `
+                <label class="catalog-product__volume-label">
+                    <span class="visually-hidden">Объём упаковки</span>
+                    <select
+                        class="catalog-product__volume"
+                        ${volumeOptions.length ? '' : 'disabled'}
+                    >
+                        ${volumeOptions.length
+                            ? volumeOptions.map((option, index) => `
                                 <option value="${index}">
                                     ${escapeHtml(option.label)}
                                 </option>
-                            `).join('')}
-                        </select>
-                    </label>
-                ` : ''}
+                            `).join('')
+                            : '<option value="">Объём уточняется</option>'
+                        }
+                    </select>
+                </label>
             </div>
 
             <p class="catalog-product__price" ${hasPrice ? '' : 'hidden'}>
@@ -111,9 +120,6 @@ export function createCatalogProduct(product) {
         </div>
 
         <div class="catalog-product__description-panel">
-            <h2 class="catalog-product__description-title">
-                ${escapeHtml(product.title)}
-            </h2>
             <p class="catalog-product__description">
                 ${escapeHtml(product.shortDescription || product.description)}
             </p>
@@ -130,7 +136,7 @@ export function createCatalogProduct(product) {
     const priceElement = article.querySelector('.catalog-product__price');
     const addButton = article.querySelector('.catalog-product__add-to-cart');
 
-    let selectedOption = hasVolumeOptions ? volumeOptions[0] : null;
+    let selectedOption = volumeOptions[0] ?? null;
     let selectedPrice = getOptionPrice(price, selectedOption);
 
     volumeSelect?.addEventListener('change', () => {

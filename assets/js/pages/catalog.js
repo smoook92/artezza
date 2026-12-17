@@ -1,7 +1,7 @@
 import { getCatalogData } from '../data/catalog-data.js';
 import { createCatalogProduct } from '../components/CatalogProduct.js';
 
-const PRODUCTS_PER_PAGE = 6;
+const PRODUCTS_PER_PAGE = 8;
 
 const DEFAULT_STATE = {
     category: '',

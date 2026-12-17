@@ -3065,3 +3065,156 @@
         min-height: 145px;
     }
 }
+
+
+/* =========================================================
+   CLIENT CARD SPEC — DETAILS LINK, DESCRIPTION PANEL AND HALO
+   ========================================================= */
+
+.catalog-products {
+    overflow: visible;
+}
+
+.catalog-product {
+    position: relative;
+    overflow: visible;
+    isolation: isolate;
+}
+
+.catalog-product__visual,
+.catalog-product__content {
+    position: relative;
+    background: var(--color-surface);
+}
+
+.catalog-product__visual {
+    z-index: 1;
+    overflow: hidden;
+}
+
+.catalog-product__content {
+    z-index: 1;
+}
+
+.catalog-product__details {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    margin-top: 1px;
+    padding: 8px 12px;
+    color: #fff;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.catalog-product__details:focus-visible {
+    outline: 2px solid #ADDB20;
+    outline-offset: 3px;
+}
+
+.catalog-product__description-panel {
+    top: calc(100% - 1px);
+    left: -1px;
+    right: -1px;
+    z-index: 3;
+    width: auto;
+    min-width: 0;
+    padding: 14px 16px 16px;
+    color: var(--color-text);
+    background: #fff;
+    border: 1px solid rgb(173 219 32 / 72%);
+    border-top: 0;
+    box-shadow:
+        0 10px 24px rgb(20 24 21 / 13%),
+        0 0 0 1px rgb(173 219 32 / 12%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-5px);
+    transition:
+        opacity 180ms ease,
+        transform 180ms ease,
+        visibility 180ms ease;
+}
+
+.catalog-product__description-title {
+    margin: 0 0 7px;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.catalog-product__description {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .catalog-product:hover,
+    .catalog-product:focus-within,
+    .catalog-product.is-description-open {
+        z-index: 40;
+        border-color: rgb(173 219 32 / 90%);
+        box-shadow:
+            0 0 0 3px rgb(173 219 32 / 24%),
+            0 8px 24px rgb(173 219 32 / 16%);
+        transform: none;
+    }
+
+    .catalog-product:hover .catalog-product__description-panel,
+    .catalog-product:focus-within .catalog-product__description-panel,
+    .catalog-product.is-description-open .catalog-product__description-panel {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .catalog-product__details:hover {
+        color: var(--color-primary);
+        background: #fff;
+    }
+}
+
+@media (max-width: 767px) {
+    .catalog-product__details {
+        min-height: 38px;
+        font-size: 12px;
+    }
+
+    .catalog-product__description-panel {
+        padding: 12px 13px 14px;
+    }
+}
+
+/* Keep overlays above the following grid row without covering side cards. */
+.catalog-products {
+    position: relative;
+    isolation: isolate;
+}
+
+.catalog-product:hover,
+.catalog-product:focus-within,
+.catalog-product.is-description-open {
+    isolation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .catalog-product__details,
+    .catalog-product__description-panel {
+        transition: none;
+    }
+}

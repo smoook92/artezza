@@ -1,4 +1,3 @@
-
 import {
     addToCart,
     getCartQuantity,
@@ -7,7 +6,7 @@ import {
 const FALLBACK_IMAGE = 'assets/images/catalog/decorative-plaster.jpg';
 
 /**
- * Создаёт карточку товара.
+ * Создаёт карточку товара для каталога.
  *
  * @param {Object} product
  * @returns {HTMLElement|null}
@@ -26,27 +25,6 @@ export function createCatalogProduct(product) {
         return null;
     }
 
-    const article = document.createElement('article');
-    article.className = 'catalog-product';
-
-    const categoryName =
-        product.categoryName ??
-        product.category ??
-        '';
-
-    const price = Number(product.price);
-
-    const hasVolumeOptions = Array.isArray(product.volumeOptions)
-        && product.volumeOptions.length > 0;
-
-    const buttonLabel = hasVolumeOptions
-        ? 'Выбрать объём'
-        : 'В корзину';
-
-    const formattedPrice = Number.isFinite(price) && price > 0
-        ? `${new Intl.NumberFormat('ru-RU').format(price)} ₽`
-        : '';
-
     const productUrl = getSafeUrl(product.url);
     const imageUrl = getSafeUrl(product.image);
 
@@ -54,6 +32,20 @@ export function createCatalogProduct(product) {
         console.error('Некорректный URL товара:', product.url);
         return null;
     }
+
+    const price = Number(product.price);
+    const hasPrice = Number.isFinite(price) && price >= 0;
+    const volumeOptions = getVolumeOptions(product.volumeOptions);
+    const hasVolumeOptions = volumeOptions.length > 0;
+    const brandLogo = getSafeUrl(product.brandLogo);
+    const hasBrand = Boolean(
+        brandLogo &&
+        product.brand &&
+        !String(product.brand).toLowerCase().includes('тестовый')
+    );
+
+    const article = document.createElement('article');
+    article.className = 'catalog-product';
 
     article.innerHTML = `
         <a
@@ -71,99 +63,163 @@ export function createCatalogProduct(product) {
         </a>
 
         <div class="catalog-product__content">
-            ${
-                categoryName
-                    ? `
-                        <span class="catalog-product__category">
-                            ${escapeHtml(categoryName)}
-                        </span>
-                    `
-                    : ''
-            }
+            <div class="catalog-product__meta">
+                ${hasBrand ? `
+                    <img
+                        class="catalog-product__brand"
+                        src="${escapeHtml(brandLogo)}"
+                        alt="${escapeHtml(product.brand)}"
+                        loading="lazy"
+                    >
+                ` : '<span class="catalog-product__brand-placeholder" aria-hidden="true"></span>'}
 
-            <h2 class="catalog-product__title">
-                ${escapeHtml(product.title)}
-            </h2>
-
-            <p class="catalog-product__description">
-                ${escapeHtml(product.description)}
-            </p>
-
-            <div class="catalog-product__purchase">
-                ${
-                    formattedPrice
-                        ? `
-                            <p class="catalog-product__price">
-                                ${escapeHtml(formattedPrice)}
-                            </p>
-                        `
-                        : ''
-                }
-
-                <button
-                    class="catalog-product__add-to-cart button button--primary button--small"
-                    type="button"
-                    data-product-id="${escapeHtml(product.id)}"
-                >
-                    ${buttonLabel}
-                </button>
+                ${hasVolumeOptions ? `
+                    <label class="catalog-product__volume-label">
+                        <span class="visually-hidden">Объём упаковки</span>
+                        <select class="catalog-product__volume">
+                            ${volumeOptions.map((option, index) => `
+                                <option value="${index}">
+                                    ${escapeHtml(option.label)}
+                                </option>
+                            `).join('')}
+                        </select>
+                    </label>
+                ` : ''}
             </div>
 
-            <a
-                class="catalog-product__link"
-                href="${escapeHtml(productUrl)}"
-            >
-                Подробнее
-                <span aria-hidden="true">↗</span>
-            </a>
+            <p class="catalog-product__price" ${hasPrice ? '' : 'hidden'}>
+                ${hasPrice ? formatPrice(price) : ''}
+            </p>
+
+            <div class="catalog-product__actions">
+                <a
+                    class="catalog-product__details button button--primary button--small"
+                    href="${escapeHtml(productUrl)}"
+                >
+                    Подробнее
+                </a>
+
+                <button
+                    class="catalog-product__add-to-cart"
+                    type="button"
+                    data-product-id="${escapeHtml(product.id)}"
+                    aria-label="Добавить ${escapeHtml(product.title)} в корзину"
+                >
+                    В корзину
+                </button>
+            </div>
+        </div>
+
+        <div class="catalog-product__description-panel">
+            <h2 class="catalog-product__description-title">
+                ${escapeHtml(product.title)}
+            </h2>
+            <p class="catalog-product__description">
+                ${escapeHtml(product.shortDescription || product.description)}
+            </p>
         </div>
     `;
 
-    const addButton = article.querySelector(
-        '.catalog-product__add-to-cart'
-    );
-
-    let resetTimer = null;
-
-    addButton.addEventListener('click', () => {
-        if (hasVolumeOptions) {
-            window.location.href = productUrl;
-            return;
-        }
-
-        const productId = addButton.dataset.productId;
-        const isAdded = addToCart(productId);
-
-        window.clearTimeout(resetTimer);
-
-        if (isAdded) {
-            addButton.textContent = 'Добавлено в корзину';
-            addButton.classList.add('is-added');
-
-            document
-                .querySelectorAll('[data-cart-count]')
-                .forEach((badge) => {
-                    badge.textContent = String(getCartQuantity());
-                });
-        } else {
-            addButton.textContent = 'Не удалось добавить';
-            addButton.classList.remove('is-added');
-        }
-
-        resetTimer = window.setTimeout(() => {
-            addButton.textContent = buttonLabel;
-            addButton.classList.remove('is-added');
-        }, 1500);
-    });
-
     const image = article.querySelector('img');
-
     image.addEventListener('error', () => {
         image.onerror = null;
         image.src = FALLBACK_IMAGE;
     });
 
+    const volumeSelect = article.querySelector('.catalog-product__volume');
+    const priceElement = article.querySelector('.catalog-product__price');
+    const addButton = article.querySelector('.catalog-product__add-to-cart');
+
+    let selectedOption = hasVolumeOptions ? volumeOptions[0] : null;
+    let selectedPrice = getOptionPrice(price, selectedOption);
+
+    volumeSelect?.addEventListener('change', () => {
+        selectedOption = volumeOptions[Number(volumeSelect.value)] ?? volumeOptions[0];
+        selectedPrice = getOptionPrice(price, selectedOption);
+
+        if (hasPrice) {
+            priceElement.textContent = formatPrice(selectedPrice);
+        }
+    });
+
+    let resetTimer = null;
+
+    addButton.addEventListener('click', () => {
+        const variant = selectedOption
+            ? {
+                volume: selectedOption.value,
+                unitPrice: selectedPrice,
+            }
+            : null;
+
+        const isAdded = addToCart(product.id, 1, variant);
+
+        window.clearTimeout(resetTimer);
+
+        if (isAdded) {
+            addButton.textContent = 'Добавлено';
+            addButton.classList.add('is-added');
+
+            document.querySelectorAll('[data-cart-count]').forEach((badge) => {
+                badge.textContent = String(getCartQuantity());
+            });
+        } else {
+            addButton.textContent = 'Ошибка';
+            addButton.classList.remove('is-added');
+        }
+
+        resetTimer = window.setTimeout(() => {
+            addButton.textContent = 'В корзину';
+            addButton.classList.remove('is-added');
+        }, 1500);
+    });
+
     return article;
+}
+
+/**
+ * Возвращает корректные варианты объёма.
+ *
+ * @param {unknown} options
+ * @returns {Array<{value: string, label: string, multiplier: number}>}
+ */
+function getVolumeOptions(options) {
+    if (!Array.isArray(options)) {
+        return [];
+    }
+
+    return options.filter((option) =>
+        option &&
+        typeof option.value === 'string' &&
+        option.value.trim() &&
+        typeof option.label === 'string' &&
+        option.label.trim() &&
+        Number.isFinite(Number(option.multiplier)) &&
+        Number(option.multiplier) > 0
+    );
+}
+
+/**
+ * Рассчитывает цену выбранного варианта.
+ *
+ * @param {number} basePrice
+ * @param {{multiplier: number}|null} option
+ * @returns {number}
+ */
+function getOptionPrice(basePrice, option) {
+    return option && Number.isFinite(basePrice)
+        ? basePrice * Number(option.multiplier)
+        : basePrice;
+}
+
+/**
+ * Форматирует цену в рублях.
+ *
+ * @param {number} price
+ * @returns {string}
+ */
+function formatPrice(price) {
+    return `${new Intl.NumberFormat('ru-RU').format(price)} ₽`;
 }
 
 /**
@@ -180,11 +236,9 @@ function getSafeUrl(value) {
     try {
         const url = new URL(value, window.location.origin);
 
-        if (!['http:', 'https:'].includes(url.protocol)) {
-            return null;
-        }
-
-        return value;
+        return ['http:', 'https:'].includes(url.protocol)
+            ? value
+            : null;
     } catch {
         return null;
     }

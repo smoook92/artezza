@@ -82,8 +82,11 @@ export function createCatalogProduct(product) {
 
             ${volumeOptions.length ? `
                 <label class="catalog-product__volume-label">
-                    <span class="visually-hidden">Объём упаковки</span>
-                    <select class="catalog-product__volume">
+                    <span class="catalog-product__volume-caption">Объём упаковки</span>
+                    <select
+                        class="catalog-product__volume"
+                        aria-label="Объём упаковки"
+                    >
                         ${volumeOptions.map((option, index) => `
                             <option value="${index}">
                                 ${escapeHtml(option.label)}
@@ -108,20 +111,20 @@ export function createCatalogProduct(product) {
                     <svg
                         class="catalog-product__cart-icon"
                         viewBox="0 0 24 24"
-                        width="21"
-                        height="21"
+                        width="22"
+                        height="22"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.7"
+                        stroke-width="1.6"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                         aria-hidden="true"
                     >
-                        <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/>
-                        <circle cx="10" cy="21" r="1"/>
+                        <path d="M2.75 3.5h2.1l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.95-1.55L21.5 8H6"/>
+                        <path d="M9 18.5h9.1"/>
+                        <circle cx="9.5" cy="21" r="1"/>
                         <circle cx="18" cy="21" r="1"/>
                     </svg>
-                    <span class="visually-hidden">В корзину</span>
                 </button>
             </div>
         </div>

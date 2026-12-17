@@ -1612,3 +1612,7 @@
         transition: none;
     }
 }
+
+.catalog-products.is-list .catalog-product__description-panel {
+    grid-column: 1 / -1;
+}

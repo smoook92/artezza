@@ -37,11 +37,7 @@ export function createCatalogProduct(product) {
     const hasPrice = Number.isFinite(price) && price >= 0;
     const volumeOptions = getVolumeOptions(product.volumeOptions);
     const brandLogo = getSafeUrl(product.brandLogo);
-    const hasBrand = Boolean(
-        brandLogo &&
-        product.brand &&
-        !String(product.brand).toLowerCase().includes('тестовый')
-    );
+    const hasBrand = Boolean(brandLogo && product.brand);
 
     const article = document.createElement('article');
     article.className = 'catalog-product';
@@ -73,48 +69,55 @@ export function createCatalogProduct(product) {
         </div>
 
         <div class="catalog-product__content">
-            <div class="catalog-product__heading">
-                <h2 class="catalog-product__title">
-                    ${escapeHtml(product.title)}
-                </h2>
+            <a
+                class="catalog-product__title"
+                href="${escapeHtml(productUrl)}"
+            >
+                ${escapeHtml(product.title)}
+            </a>
 
+            ${volumeOptions.length ? `
                 <label class="catalog-product__volume-label">
                     <span class="visually-hidden">Объём упаковки</span>
-                    <select
-                        class="catalog-product__volume"
-                        ${volumeOptions.length ? '' : 'disabled'}
-                    >
-                        ${volumeOptions.length
-                            ? volumeOptions.map((option, index) => `
-                                <option value="${index}">
-                                    ${escapeHtml(option.label)}
-                                </option>
-                            `).join('')
-                            : '<option value="">Объём уточняется</option>'
-                        }
+                    <select class="catalog-product__volume">
+                        ${volumeOptions.map((option, index) => `
+                            <option value="${index}">
+                                ${escapeHtml(option.label)}
+                            </option>
+                        `).join('')}
                     </select>
                 </label>
-            </div>
+            ` : ''}
 
-            <p class="catalog-product__price" ${hasPrice ? '' : 'hidden'}>
-                ${hasPrice ? formatPrice(price) : ''}
-            </p>
-
-            <div class="catalog-product__actions">
-                <a
-                    class="catalog-product__details button button--primary button--small"
-                    href="${escapeHtml(productUrl)}"
-                >
-                    Подробнее
-                </a>
+            <div class="catalog-product__purchase-row">
+                <p class="catalog-product__price" ${hasPrice ? '' : 'hidden'}>
+                    ${hasPrice ? formatPrice(price) : ''}
+                </p>
 
                 <button
                     class="catalog-product__add-to-cart"
                     type="button"
                     data-product-id="${escapeHtml(product.id)}"
                     aria-label="Добавить ${escapeHtml(product.title)} в корзину"
+                    title="Добавить в корзину"
                 >
-                    В корзину
+                    <svg
+                        class="catalog-product__cart-icon"
+                        viewBox="0 0 24 24"
+                        width="21"
+                        height="21"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/>
+                        <circle cx="10" cy="21" r="1"/>
+                        <circle cx="18" cy="21" r="1"/>
+                    </svg>
+                    <span class="visually-hidden">В корзину</span>
                 </button>
             </div>
         </div>
@@ -163,20 +166,26 @@ export function createCatalogProduct(product) {
         window.clearTimeout(resetTimer);
 
         if (isAdded) {
-            addButton.textContent = 'Добавлено';
             addButton.classList.add('is-added');
+            addButton.setAttribute('aria-label', 'Товар добавлен в корзину');
+            addButton.setAttribute('title', 'Добавлено в корзину');
 
             document.querySelectorAll('[data-cart-count]').forEach((badge) => {
                 badge.textContent = String(getCartQuantity());
             });
         } else {
-            addButton.textContent = 'Ошибка';
             addButton.classList.remove('is-added');
+            addButton.setAttribute('aria-label', 'Не удалось добавить товар');
+            addButton.setAttribute('title', 'Ошибка добавления');
         }
 
         resetTimer = window.setTimeout(() => {
-            addButton.textContent = 'В корзину';
             addButton.classList.remove('is-added');
+            addButton.setAttribute(
+                'aria-label',
+                `Добавить ${product.title} в корзину`
+            );
+            addButton.setAttribute('title', 'Добавить в корзину');
         }, 1500);
     });
 

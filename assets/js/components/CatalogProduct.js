@@ -37,7 +37,11 @@ export function createCatalogProduct(product) {
     const hasPrice = Number.isFinite(price) && price >= 0;
     const volumeOptions = getVolumeOptions(product.volumeOptions);
     const brandLogo = getSafeUrl(product.brandLogo);
-    const hasBrand = Boolean(brandLogo && product.brand);
+    const hasBrand = Boolean(
+        brandLogo &&
+        product.brand &&
+        !String(product.brand).toLowerCase().includes('тестовый')
+    );
 
     const article = document.createElement('article');
     article.className = 'catalog-product';

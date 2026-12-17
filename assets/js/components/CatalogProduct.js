@@ -127,9 +127,19 @@ export function createCatalogProduct(product) {
                     </svg>
                 </button>
             </div>
+
+            <a
+                class="catalog-product__details"
+                href="${escapeHtml(productUrl)}"
+            >
+                Подробнее
+            </a>
         </div>
 
         <div class="catalog-product__description-panel">
+            <h3 class="catalog-product__description-title">
+                ${escapeHtml(product.title)}
+            </h3>
             <p class="catalog-product__description">
                 ${escapeHtml(product.shortDescription || product.description)}
             </p>

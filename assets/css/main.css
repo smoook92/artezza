@@ -60,7 +60,7 @@ main,
     background-color: #DFD3C3;
 }
 
-main > section {
+main > section[class] {
     background-color: transparent;
 }
 
@@ -82,7 +82,8 @@ main > section {
     background-color: #C0AD96;
 }
 
-.catalog-panel__content {
+ .catalog-panel__content,
+.site-header__dropdown {
     background-color: #DFD3C3;
 }
 

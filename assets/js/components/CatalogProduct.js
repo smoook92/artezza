@@ -3,8 +3,6 @@ import {
     getCartQuantity,
 } from '../core/cart.js';
 
-const FALLBACK_IMAGE = 'assets/images/catalog/decorative-plaster.jpg';
-
 /**
  * Создаёт карточку товара для каталога.
  *
@@ -153,8 +151,10 @@ ${imageUrl ? `
 
     const image = article.querySelector('.catalog-product__media img');
     image?.addEventListener('error', () => {
-        image.onerror = null;
-        image.src = FALLBACK_IMAGE;
+        const placeholder = document.createElement('div');
+        placeholder.className = 'catalog-product__placeholder';
+        placeholder.textContent = 'Изображение товара недоступно';
+        image.replaceWith(placeholder);
     });
 
     const volumeSelect = article.querySelector('.catalog-product__volume');

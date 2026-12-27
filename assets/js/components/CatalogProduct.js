@@ -18,7 +18,6 @@ export function createCatalogProduct(product) {
         !product.id ||
         !product.title ||
         !product.url ||
-        !product.image ||
         !product.description
     ) {
         console.error('Некорректные данные товара:', product);
@@ -53,13 +52,19 @@ export function createCatalogProduct(product) {
                 href="${escapeHtml(productUrl)}"
                 aria-label="${escapeHtml(product.title)}"
             >
+${imageUrl ? `
                 <img
-                    src="${escapeHtml(imageUrl || FALLBACK_IMAGE)}"
+                    src="${escapeHtml(imageUrl)}"
                     alt="${escapeHtml(product.alt ?? product.title)}"
                     loading="lazy"
                     width="600"
                     height="600"
                 >
+            ` : `
+                <div class="catalog-product__placeholder" role="img" aria-label="Изображение товара пока не добавлено">
+                    <span>${escapeHtml(product.brand || 'Фото товара')}</span>
+                </div>
+            `}
             </a>
 
             ${hasBrand ? `
@@ -102,7 +107,7 @@ export function createCatalogProduct(product) {
                 </p>
 
                 <button
-                    class="catalog-product__add-to-cart"
+                    class="catalog-product__add-to-cart" ${hasPrice ? '' : 'hidden'}
                     type="button"
                     data-product-id="${escapeHtml(product.id)}"
                     aria-label="Добавить ${escapeHtml(product.title)} в корзину"
@@ -147,7 +152,7 @@ export function createCatalogProduct(product) {
     `;
 
     const image = article.querySelector('.catalog-product__media img');
-    image.addEventListener('error', () => {
+    image?.addEventListener('error', () => {
         image.onerror = null;
         image.src = FALLBACK_IMAGE;
     });
@@ -170,7 +175,7 @@ export function createCatalogProduct(product) {
 
     let resetTimer = null;
 
-    addButton.addEventListener('click', () => {
+    addButton?.addEventListener('click', () => {
         const variant = selectedOption
             ? {
                 volume: selectedOption.value,

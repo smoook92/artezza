@@ -2144,3 +2144,21 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+.product__image-placeholder {
+    display: grid;
+    width: 100%;
+    min-height: 260px;
+    aspect-ratio: 1 / 1;
+    place-items: center;
+    padding: 24px;
+    background: #F8F6F2;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    text-align: center;
+}
+
+.product__image[hidden] {
+    display: none;
+}

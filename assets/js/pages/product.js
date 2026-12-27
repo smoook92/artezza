@@ -403,7 +403,9 @@ function renderMainImage(product) {
         image,
         product.image,
         product.alt ?? product.title,
-        'assets/images/catalog/decorative-plaster.jpg'
+        product.brand === 'Düfa'
+            ? null
+            : 'assets/images/catalog/decorative-plaster.jpg'
     );
 }
 

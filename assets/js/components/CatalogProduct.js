@@ -102,8 +102,8 @@ ${imageUrl ? `
             ` : ''}
 
             <div class="catalog-product__purchase-row">
-                <p class="catalog-product__price" ${hasPrice ? '' : 'hidden'}>
-                    ${hasPrice ? formatPrice(price) : ''}
+                <p class="catalog-product__price">
+                    ${hasPrice ? formatPrice(price) : 'Цена уточняется'}
                 </p>
 
                 <button

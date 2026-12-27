@@ -47,3 +47,45 @@
 @import url('./pages/instruments.css');
 @import url('./pages/portfolio-single.css');
 @import url('./pages/reviews.css');
+@import url('./pages/brand.css');
+
+
+/* =========================================================
+   ARTEZZA GLOBAL WARM BACKGROUND
+   ========================================================= */
+
+body,
+main,
+#main-content {
+    background-color: #DFD3C3;
+}
+
+main > section {
+    background-color: transparent;
+}
+
+.site-header {
+    --header-bg: #ffffff;
+    --header-border: rgba(91, 75, 58, 0.14);
+}
+
+.site-header__main {
+    background-color: #C0AD96;
+    border-bottom: 1px solid rgba(75, 59, 43, 0.28);
+}
+
+.site-header__main-inner {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.mobile-menu {
+    background-color: #C0AD96;
+}
+
+.catalog-panel__content {
+    background-color: #DFD3C3;
+}
+
+.breadcrumbs {
+    background-color: #DFD3C3;
+}

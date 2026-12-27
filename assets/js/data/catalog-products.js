@@ -378,7 +378,7 @@ export const catalogProducts = [
 
         url:
             'product.html?id=tools',
-    },,
+    },
 
     {
         id: 'dufa-europlast-interior-7',

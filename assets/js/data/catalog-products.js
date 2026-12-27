@@ -414,8 +414,9 @@ export const catalogProducts = [
         description: 'Матовая латексная интерьерная краска для стен и потолков. Подходит для штукатурки, бетона, кирпичной кладки, гипсокартона и различных видов обоев.',
         shortDescription: 'Матовая латексная краска для внутренних работ.',
         volumeOptions: [
+            { value: '0.9', label: '0,9 л', multiplier: 1 },
             { value: '2.5', label: '2,5 л', multiplier: 1 },
-            { value: '10', label: '10 л', multiplier: 1 },
+            { value: '9', label: '9 л', multiplier: 1 },
         ],
         url: 'product.html?id=dufa-latexmat',
     },

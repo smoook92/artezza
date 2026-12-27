@@ -383,7 +383,7 @@
 
 .catalog-products {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
     gap: 42px 18px;
 }
@@ -3216,5 +3216,24 @@
     .catalog-product__details,
     .catalog-product__description-panel {
         transition: none;
+    }
+}
+
+
+@media (max-width: 1200px) {
+    .catalog-products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .catalog-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .catalog-products {
+        grid-template-columns: 1fr;
     }
 }

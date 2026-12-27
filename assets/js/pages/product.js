@@ -157,10 +157,14 @@ function renderProduct(product, categories) {
     setText('.product__detail-gloss', product.glossLevel || 'Уточняется');
     setText('.product__price-unit', product.priceUnitLabel ? `/ ${product.priceUnitLabel}` : '');
 
-    setText(
-        '.product__price',
-        `${product.price.toLocaleString('ru-RU')} ₽`
-    );
+    const priceElement = document.querySelector('.product__price');
+    const hasPrice = Number.isFinite(Number(product.price));
+
+    if (priceElement) {
+        priceElement.textContent = hasPrice
+            ? `${Number(product.price).toLocaleString('ru-RU')} ₽`
+            : 'Цена уточняется';
+    }
     const demoNote = document.querySelector('.product__demo-note');
 
     if (demoNote && product.demoNote) {
@@ -344,20 +348,24 @@ function renderVolumeOptions(product, volumeState) {
         
             volumeState.selected = option;
         
-            const price = product.price * option.multiplier;
-        
-            priceElement.textContent =
-                `${price.toLocaleString('ru-RU')} ₽`;
+            if (Number.isFinite(Number(product.price))) {
+                const price = Number(product.price) * option.multiplier;
+                priceElement.textContent = `${price.toLocaleString('ru-RU')} ₽`;
+            }
         });
 
         container.appendChild(button);
     });
 
-    const initialPrice = product.price *
-        product.volumeOptions[0].multiplier;
+    if (Number.isFinite(Number(product.price))) {
+        const initialPrice = Number(product.price) *
+            product.volumeOptions[0].multiplier;
 
-    priceElement.textContent =
-        `${initialPrice.toLocaleString('ru-RU')} ₽`;
+        priceElement.textContent =
+            `${initialPrice.toLocaleString('ru-RU')} ₽`;
+    } else {
+        priceElement.textContent = 'Цена уточняется';
+    }
 }
 
 /**
@@ -375,8 +383,23 @@ function renderMainImage(product) {
         return;
     }
 
+    const wrapper = image.closest('.product__main-image');
+    wrapper?.querySelector('.product__image-placeholder')?.remove();
+
+    if (!product.image) {
+        image.hidden = true;
+
+        const placeholder = document.createElement('div');
+        placeholder.className = 'product__image-placeholder';
+        placeholder.textContent = 'Изображение товара добавим позже';
+        wrapper?.appendChild(placeholder);
+        return;
+    }
+
+    image.hidden = false;
+
     Skeleton.loadImage(
-        image.closest('.product__main-image'),
+        wrapper,
         image,
         product.image,
         product.alt ?? product.title,
@@ -401,9 +424,16 @@ function renderGallery(product) {
 
     container.replaceChildren();
 
-    const gallery = product.gallery?.length
+    const gallery = (product.gallery?.length
         ? product.gallery
-        : [product.image];
+        : [product.image]).filter(Boolean);
+
+    if (!gallery.length) {
+        container.hidden = true;
+        return;
+    }
+
+    container.hidden = false;
 
     gallery.forEach((image, index) => {
         const button =
@@ -871,6 +901,13 @@ function initAddToCart(product, volumeState, quantityState) {
     if (!button) {
         return;
     }
+
+    if (!Number.isFinite(Number(product.price))) {
+        button.hidden = true;
+        return;
+    }
+
+    button.hidden = false;
 
     button.addEventListener('click', () => {
         const selectedVolume = volumeState.selected;

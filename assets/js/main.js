@@ -1,11 +1,12 @@
 import { initHeader } from './components/header.js';
 import { initCatalog } from './pages/catalog.js';
+import { initBrandPage } from './pages/brand-page.js';
 import { initContactForm } from './sections/contact.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     const initializers = [
         initHeader,
-        initCatalog,
+        () => document.querySelector('.brand-products') ? initBrandPage() : initCatalog(),
         initContactForm,
     ];
 

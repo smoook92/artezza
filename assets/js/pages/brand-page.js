@@ -38,6 +38,12 @@ export async function initBrandPage() {
 
     title.textContent = brandName;
     breadcrumb.textContent = brandName;
+    document.title = `${brandName} — Бренды | Краски и Лепнина`;
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+        canonical.href = `${window.location.origin}${window.location.pathname}?brand=${encodeURIComponent(slug)}`;
+    }
 
     try {
         const { products } = await getCatalogData();

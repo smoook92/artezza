@@ -1166,3 +1166,9 @@ body.menu-open {
     outline: 2px solid currentColor;
     outline-offset: 4px;
 }
+
+
+/* Shared warm navigation palette */
+.site-header__main {
+    background-color: #C0AD96;
+}

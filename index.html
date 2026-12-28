@@ -81,6 +81,58 @@
         href="assets/css/main.css"
     >
 
+    <!-- Homepage-only restoration of the original section backgrounds -->
+    <style>
+        .home-page {
+            background-color: var(--color-background);
+        }
+
+        .home-page main {
+            background-color: transparent;
+        }
+
+        .home-page main > section.hero {
+            background-color: #252d28;
+        }
+
+        .home-page main > section.categories,
+        .home-page main > section.advantages,
+        .home-page main > section.portfolio,
+        .home-page main > section.contact {
+            background-color: var(--color-background);
+        }
+
+        .home-page main > section.effects {
+            background-color: var(--color-background-dark);
+        }
+
+        .home-page main > section.about,
+        .home-page main > section.services {
+            background-color: var(--color-primary);
+        }
+
+        .home-page .site-header {
+            --header-bg: #ffffff;
+        }
+
+        .home-page .site-header__main {
+            background-color: var(--header-bg);
+            border-bottom: 0;
+        }
+
+        .home-page .site-header__main-inner {
+            border-bottom: 0;
+        }
+
+        .home-page .mobile-menu {
+            background-color: var(--color-background-light);
+        }
+
+        .home-page .catalog-panel__content {
+            background-color: #f7f6f2;
+        }
+    </style>
+
     <!-- Organization -->
 	<script type="application/ld+json">
 	{
@@ -100,7 +152,7 @@
 
 </head>
 
-<body>
+<body class="home-page">
 
 <!-- =========================================================
     HEADER

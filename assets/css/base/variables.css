@@ -44,8 +44,8 @@
        TYPOGRAPHY
        ========================================================= */
 
-    --font-primary: "Inter", sans-serif;
-    --font-heading: "Manrope", sans-serif;
+    --font-primary: "Onest", "Arial", sans-serif;
+    --font-heading: "Onest", "Arial", sans-serif;
 
     --font-size-xs: 0.75rem;       /* 12px */
     --font-size-sm: 0.875rem;      /* 14px */
